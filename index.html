@@ -427,11 +427,17 @@ Xabar: ${message}`;
         }
 
         .explanation-card {
+            --card-border: linear-gradient(120deg, #667eea, #22d3ee, #a855f7, #7c3aed, #667eea);
             padding: 50px;
             border-radius: 30px;
             transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             position: relative;
             overflow: hidden;
+            border: 2px solid transparent;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-size: 100% 100%, 250% 250%;
+            background-position: center, 0% 50%;
         }
 
         .explanation-card::after {
@@ -451,12 +457,10 @@ Xabar: ${message}`;
         }
 
         .light .explanation-card {
-            background: rgba(255, 255, 255, 0.95);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
         }
 
         .dark .explanation-card {
-            background: rgba(30, 41, 59, 0.8);
             backdrop-filter: blur(10px);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
         }
@@ -464,6 +468,9 @@ Xabar: ${message}`;
         .explanation-card:hover {
             transform: translateY(-15px) scale(1.02);
             box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+            background-position: center, 100% 50%;
+            background-size: 100% 100%, 300% 300%;
+            animation: border-flow 6s linear infinite;
         }
 
         .explanation-card h3 {
@@ -524,48 +531,63 @@ Xabar: ${message}`;
         /* Technologies Grid */
         .tech-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
             margin-top: 50px;
         }
 
         .tech-card {
+            --card-border: linear-gradient(120deg, #667eea, #22d3ee, #a855f7, #7c3aed, #667eea);
             padding: 40px;
             border-radius: 25px;
             transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            border: 2px solid transparent;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-size: 100% 100%, 250% 250%;
+            background-position: center, 0% 50%;
         }
 
-        .tech-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent);
-            transition: left 0.5s ease;
+        .tech-card,
+        .reason-card,
+        .explanation-card {
+            --card-surface: rgba(30, 41, 59, 0.85);
+            background-image:
+                linear-gradient(var(--card-surface), var(--card-surface)),
+                var(--card-border);
         }
 
-        .tech-card:hover::before {
-            left: 100%;
-        }
-
-        .light .tech-card {
-            background: rgba(255, 255, 255, 0.95);
+        .light .tech-card,
+        .light .reason-card {
+            --card-surface: rgba(255, 255, 255, 0.95);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
 
-        .dark .tech-card {
-            background: rgba(30, 41, 59, 0.8);
+        .light .explanation-card {
+            --card-surface: rgba(255, 255, 255, 0.95);
+        }
+
+        .dark .tech-card,
+        .dark .reason-card {
+            --card-surface: rgba(30, 41, 59, 0.85);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .dark .explanation-card {
+            --card-surface: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
         }
 
         .tech-card:hover {
             transform: translateY(-20px) scale(1.03);
             box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+            background-position: center, 100% 50%;
+            background-size: 100% 100%, 300% 300%;
+            animation: border-flow 6s linear infinite;
         }
 
         .tech-card:hover .tech-icon {
@@ -713,18 +735,24 @@ Xabar: ${message}`;
         /* Why Frontend Section */
         .why-frontend {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
             margin-top: 50px;
         }
 
         .reason-card {
+            --card-border: linear-gradient(120deg, #667eea, #22d3ee, #a855f7, #7c3aed, #667eea);
             padding: 40px;
             border-radius: 25px;
             text-align: center;
             transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             position: relative;
             overflow: hidden;
+            border: 2px solid transparent;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-size: 100% 100%, 250% 250%;
+            background-position: center, 0% 50%;
         }
 
         .reason-card::before {
@@ -746,16 +774,19 @@ Xabar: ${message}`;
         }
 
         .light .reason-card {
-            background: rgba(255, 255, 255, 0.95);
+            --card-surface: rgba(255, 255, 255, 0.95);
         }
 
         .dark .reason-card {
-            background: rgba(30, 41, 59, 0.8);
+            --card-surface: rgba(30, 41, 59, 0.85);
         }
 
         .reason-card:hover {
             transform: translateY(-15px) rotate(2deg);
             box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            background-position: center, 100% 50%;
+            background-size: 100% 100%, 300% 300%;
+            animation: border-flow 6s linear infinite;
         }
 
         .reason-card h3,
@@ -881,6 +912,12 @@ Xabar: ${message}`;
             to { transform: rotate(360deg); }
         }
 
+        @keyframes border-flow {
+            0% { background-position: center, 0% 50%; }
+            50% { background-position: center, 100% 50%; }
+            100% { background-position: center, 200% 50%; }
+        }
+
         /* Responsive */
         @media (max-width: 968px) {
             .hero-content,
@@ -896,15 +933,39 @@ Xabar: ${message}`;
             .profile-container { width: 280px; height: 280px; }
             .profile-img { width: 220px; height: 220px; font-size: 90px; }
         }
+
+        @media (max-width: 600px) {
+            body { font-size: 15px; }
+            .container { padding: 16px; }
+            .hero { padding: 30px 0; }
+            .hero-content { gap: 30px; }
+            .hero-text h1 { font-size: 2.2rem; }
+            .hero-text h2 { font-size: 1.3rem; }
+            .profile-container { width: 240px; height: 240px; }
+            .profile-img { width: 180px; height: 180px; font-size: 72px; }
+            .stats { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .cta-buttons { flex-direction: column; width: 100%; }
+            .cta-buttons .btn { width: 100%; text-align: center; }
+            .frontend-explanation { gap: 24px; }
+            .explanation-card,
+            .tech-card,
+            .reason-card { padding: 26px; }
+            .section-title { font-size: 1.8rem; margin-bottom: 35px; }
+            .tech-grid,
+            .why-frontend { gap: 20px; }
+            .life-example,
+            .playground,
+            .contact-section { padding: 30px 18px; }
+        }
     </style>
 </head>
-<body class="light">
+<body class="dark">
     <!-- Animated Particles -->
     <div class="particles" id="particles"></div>
 
     <!-- Theme Toggle -->
     <button class="theme-toggle" onclick="toggleTheme()">
-        <span class="theme-icon" id="theme-icon">🌙</span>
+        <span class="theme-icon" id="theme-icon">☀️</span>
     </button>
 
     <!-- Hero Section - About Me -->
